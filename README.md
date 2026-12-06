@@ -1,19 +1,25 @@
-# Cipher 26
+# Rocket Projects
 
-A code-breaking card puzzle played against the clock.
+Small timed puzzle games with shared online leaderboards.
 
-26 cards (A–Z, worth 1–26) are dealt with random colours and suits. A set of rules is shown, and exactly one group of four cards satisfies every rule. Type the four letters in alphabetical order as fast as you can. Each wrong guess adds 10 seconds.
+Live at https://hamdaniozair-ctrl.github.io/rocket-projects/
+
+| Game | What it is |
+| --- | --- |
+| [Cipher 26](cipher-26/) | 26 cards and a set of rules. Exactly one group of four cards fits every rule: type its letters in alphabetical order as fast as you can. |
+| [Loop 20](loop-20/) | Draw one closed fence loop along the grid lines so every number shows how many of its square's sides are fences. Easy 5×5, Medium 8×8, Hard 12×12. |
+
+In both games a wrong answer adds 10 seconds, and the fastest times go on a top 10 with three-letter initials.
 
 ## Files
 
-| File | What it does |
+| Path | What it does |
 | --- | --- |
-| `index.html` | Page layout |
-| `style.css` | Look and feel |
-| `game.js` | Deals cards and generates rules with exactly one solution |
-| `app.js` | Timer, code entry, cross-outs and the leaderboard |
-| `config.js` | Supabase settings for the online leaderboard |
-| `supabase-setup.sql` | Creates the leaderboard table and its access rules |
+| `index.html` | Home page linking to each game |
+| `config.js` | Supabase settings for the online leaderboards, shared by every game |
+| `cipher-26/` | Cipher 26: `game.js` deals cards and makes rules with one answer, `app.js` runs the page |
+| `loop-20/` | Loop 20: `loop.js` makes and checks puzzles, `worker.js` builds them in the background, `app.js` runs the page |
+| `*/supabase-setup.sql` | Creates each game's leaderboard table and its access rules |
 
 ## Run it locally
 
@@ -21,8 +27,12 @@ A code-breaking card puzzle played against the clock.
 python3 -m http.server 8026
 ```
 
-Then open http://localhost:8026. Add `?seed=5` to the address to replay the same puzzles.
+Then open http://localhost:8026. Add `?seed=5` to a game's address to replay the same puzzles.
 
-## Leaderboard
+## Leaderboards
 
-With `config.js` empty, scores are kept in each player's own browser. To share one leaderboard, create a free Supabase project, run `supabase-setup.sql` in its SQL Editor, and paste the project URL and publishable key into `config.js`.
+With `config.js` empty, scores are kept in each player's own browser. To share them, create a free Supabase project, run each game's `supabase-setup.sql` in its SQL Editor, and paste the project URL and publishable key into `config.js`. The publishable key is meant to be public; the database rules only let visitors read scores and add new ones.
+
+## Updating Loop 20
+
+`loop-20/index.html` and `loop-20/app.js` load the scripts with `?v=2`. Raise that number whenever you change those files, so returning players get the new version instead of an old copy their browser saved.
